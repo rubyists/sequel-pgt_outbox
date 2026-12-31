@@ -66,15 +66,15 @@ if DB.server_version >= 90_400
 
       _(h.delete(:created).to_i).must_be_close_to(10, DB.get(Sequel::CURRENT_TIMESTAMP).to_i)
       _(h.delete(:updated).to_i).must_be_close_to(10, DB.get(Sequel::CURRENT_TIMESTAMP).to_i)
-      _(h).must_equal(id: 1,
-                      attempts: 0,
-                      attempted: nil,
-                      completed: nil,
-                      event_type: 'accounts_created',
-                      last_error: nil,
-                      data_before: nil,
-                      data_after: { 's' => 'string', 'id' => 1 },
-                      metadata: nil)
+      _(h).must_equal({ id: 1,
+                        attempts: 0,
+                        attempted: nil,
+                        completed: nil,
+                        event_type: 'accounts_created',
+                        last_error: nil,
+                        data_before: nil,
+                        data_after: { 's' => 'string', 'id' => 1 },
+                        metadata: nil })
 
       ds.where(id: 1).update(s: 'string2')
 
@@ -83,15 +83,15 @@ if DB.server_version >= 90_400
 
       _(h.delete(:created).to_i).must_be_close_to(10, DB.get(Sequel::CURRENT_TIMESTAMP).to_i)
       _(h.delete(:updated).to_i).must_be_close_to(10, DB.get(Sequel::CURRENT_TIMESTAMP).to_i)
-      _(h).must_equal(id: 2,
-                      attempts: 0,
-                      attempted: nil,
-                      completed: nil,
-                      event_type: 'accounts_updated',
-                      last_error: nil,
-                      data_before: { 's' => 'string', 'id' => 1 },
-                      data_after: { 's' => 'string2', 'id' => 1 },
-                      metadata: nil)
+      _(h).must_equal({ id: 2,
+                        attempts: 0,
+                        attempted: nil,
+                        completed: nil,
+                        event_type: 'accounts_updated',
+                        last_error: nil,
+                        data_before: { 's' => 'string', 'id' => 1 },
+                        data_after: { 's' => 'string2', 'id' => 1 },
+                        metadata: nil })
 
       ds.delete
 
@@ -100,15 +100,15 @@ if DB.server_version >= 90_400
 
       _(h.delete(:created).to_i).must_be_close_to(10, DB.get(Sequel::CURRENT_TIMESTAMP).to_i)
       _(h.delete(:updated).to_i).must_be_close_to(10, DB.get(Sequel::CURRENT_TIMESTAMP).to_i)
-      _(h).must_equal(id: 3,
-                      attempts: 0,
-                      attempted: nil,
-                      completed: nil,
-                      event_type: 'accounts_deleted',
-                      last_error: nil,
-                      data_before: { 's' => 'string2', 'id' => 1 },
-                      data_after: nil,
-                      metadata: nil)
+      _(h).must_equal({ id: 3,
+                        attempts: 0,
+                        attempted: nil,
+                        completed: nil,
+                        event_type: 'accounts_deleted',
+                        last_error: nil,
+                        data_before: { 's' => 'string2', 'id' => 1 },
+                        data_after: nil,
+                        metadata: nil })
     end
   end
 end
@@ -145,8 +145,8 @@ if DB.server_version >= 90_400
       id = h.delete(:id)
 
       _(id).must_match(/\A\h{8}-\h{4}-\h{4}-\h{4}-\h{12}\z/)
-      _(h).must_equal(attempts: 0, attempted: nil, completed: nil, event_type: 'accounts_created', last_error: nil,
-                      data_before: nil, data_after: { 's' => 'string', 'id' => 1 }, metadata: nil)
+      _(h).must_equal({ attempts: 0, attempted: nil, completed: nil, event_type: 'accounts_created', last_error: nil,
+                        data_before: nil, data_after: { 's' => 'string', 'id' => 1 }, metadata: nil })
 
       ds.where(id: 1).update(s: 'string2')
 
@@ -158,14 +158,14 @@ if DB.server_version >= 90_400
       id = h.delete(:id)
 
       _(id).must_match(/\A\h{8}-\h{4}-\h{4}-\h{4}-\h{12}\z/)
-      _(h).must_equal(attempts: 0,
-                      attempted: nil,
-                      completed: nil,
-                      event_type: 'accounts_updated',
-                      last_error: nil,
-                      data_before: { 's' => 'string', 'id' => 1 },
-                      data_after: { 's' => 'string2', 'id' => 1 },
-                      metadata: nil)
+      _(h).must_equal({ attempts: 0,
+                        attempted: nil,
+                        completed: nil,
+                        event_type: 'accounts_updated',
+                        last_error: nil,
+                        data_before: { 's' => 'string', 'id' => 1 },
+                        data_after: { 's' => 'string2', 'id' => 1 },
+                        metadata: nil })
 
       ds.delete
 
@@ -177,8 +177,8 @@ if DB.server_version >= 90_400
       id = h.delete(:id)
 
       _(id).must_match(/\A\h{8}-\h{4}-\h{4}-\h{4}-\h{12}\z/)
-      _(h).must_equal(attempts: 0, attempted: nil, completed: nil, event_type: 'accounts_deleted', last_error: nil,
-                      data_before: { 's' => 'string2', 'id' => 1 }, data_after: nil, metadata: nil)
+      _(h).must_equal({ attempts: 0, attempted: nil, completed: nil, event_type: 'accounts_deleted', last_error: nil,
+                        data_before: { 's' => 'string2', 'id' => 1 }, data_after: nil, metadata: nil })
     end
   end
 end
@@ -216,8 +216,8 @@ if DB.server_version >= 90_400
       id = h.delete(:id)
 
       _(id).must_match(/\A\h{8}-\h{4}-\h{4}-\h{4}-\h{12}\z/)
-      _(h).must_equal(attempts: 0, attempted: nil, completed: false, event_type: 'accounts_created', last_error: nil,
-                      data_before: nil, data_after: { 's' => 'string', 'id' => 1 }, metadata: nil)
+      _(h).must_equal({ attempts: 0, attempted: nil, completed: false, event_type: 'accounts_created', last_error: nil,
+                        data_before: nil, data_after: { 's' => 'string', 'id' => 1 }, metadata: nil })
 
       ds.where(id: 1).update(s: 'string2')
 
@@ -229,14 +229,14 @@ if DB.server_version >= 90_400
       id = h.delete(:id)
 
       _(id).must_match(/\A\h{8}-\h{4}-\h{4}-\h{4}-\h{12}\z/)
-      _(h).must_equal(attempts: 0,
-                      attempted: nil,
-                      completed: false,
-                      event_type: 'accounts_updated',
-                      last_error: nil,
-                      data_before: { 's' => 'string', 'id' => 1 },
-                      data_after: { 's' => 'string2', 'id' => 1 },
-                      metadata: nil)
+      _(h).must_equal({ attempts: 0,
+                        attempted: nil,
+                        completed: false,
+                        event_type: 'accounts_updated',
+                        last_error: nil,
+                        data_before: { 's' => 'string', 'id' => 1 },
+                        data_after: { 's' => 'string2', 'id' => 1 },
+                        metadata: nil })
 
       ds.delete
 
@@ -248,8 +248,8 @@ if DB.server_version >= 90_400
       id = h.delete(:id)
 
       _(id).must_match(/\A\h{8}-\h{4}-\h{4}-\h{4}-\h{12}\z/)
-      _(h).must_equal(attempts: 0, attempted: nil, completed: false, event_type: 'accounts_deleted', last_error: nil,
-                      data_before: { 's' => 'string2', 'id' => 1 }, data_after: nil, metadata: nil)
+      _(h).must_equal({ attempts: 0, attempted: nil, completed: false, event_type: 'accounts_deleted', last_error: nil,
+                        data_before: { 's' => 'string2', 'id' => 1 }, data_after: nil, metadata: nil })
     end
   end
 end

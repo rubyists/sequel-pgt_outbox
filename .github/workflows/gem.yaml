@@ -6,7 +6,7 @@ on:  # yamllint disable-line rule:truthy
 jobs:
   publish_gem:
     name: Publish the gem to registries
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       matrix:
         registry:
