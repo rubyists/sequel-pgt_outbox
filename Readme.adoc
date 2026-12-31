@@ -68,11 +68,11 @@ available at the Rubyists Github {container-registry}.
 ```bash
 sequel -r sequel/pgt_outbox postgres:///spgt_test
 Your database is stored in DB...
-irb(main):000> DB.extension :pgt_output
+irb(main):000> DB.extension :pgt_outbox
 => #<Sequel::Postgres::Database database=spgt_test>
 irb(main):001> DB.create_table(:foo) { primary_key :id; String :s; Integer :i }
 => nil
-irb(main):002> function = DB.pgt_setup_outbox(:foo)
+irb(main):002> function = DB.pgt_outbox_setup(:foo)
 => "pgt_outbox_foo_outbox"
 irb(main):003> DB[:foo].insert(s: 'foo', i: 1)
 => 1
